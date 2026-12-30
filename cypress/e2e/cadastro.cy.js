@@ -9,6 +9,10 @@ describe('Funcionalidade: Cadastro no Hub de Leitura', () => {
     cadastroPage.VisitarPaginaCadastro();
   });
 
+  afterEach(() => {
+    cy.screenshot();
+  });
+
   it('Deve preencher formulário de cadastro com sucesso, usando função JS', () => {
     let email = `afonsomendes${Date.now()}@teste.com`
     cy.get('#name').type('Afonso Mendes');
@@ -18,7 +22,6 @@ describe('Funcionalidade: Cadastro no Hub de Leitura', () => {
     cy.get('#confirm-password').type('123456');
     cy.get('#terms-agreement').check();
     cy.get('#register-btn').click();
-    //Resultado esperado
     cy.url().should('include', 'dashboard');
   });
 
@@ -33,7 +36,6 @@ describe('Funcionalidade: Cadastro no Hub de Leitura', () => {
     cy.get('#confirm-password').type('123456');
     cy.get('#terms-agreement').check();
     cy.get('#register-btn').click();
-    //Resultado esperado
     cy.url().should('include', 'dashboard');
     cy.get('#user-name').should('contain', nome);
   });

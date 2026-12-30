@@ -15,7 +15,8 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npx cypress run --browser chrome",
+    "cy:report": "npx cypress run --record --config projectId=8zwj9i --key d6e9be4a-2c52-408f-988f-49addaa85622"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0"
